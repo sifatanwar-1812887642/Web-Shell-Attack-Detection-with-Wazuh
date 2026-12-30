@@ -1,0 +1,11 @@
+<!-- Merge these entries into the existing ossec.conf on the Windows endpoint.
+     Do not add a second <syscheck> block if one already exists. -->
+<syscheck>
+  <directories realtime="yes" check_all="yes" report_changes="yes">C:\inetpub\wwwroot</directories>
+</syscheck>
+
+<!-- Add this localfile entry at the top level if it is not already present. -->
+<localfile>
+  <location>Microsoft-Windows-Sysmon/Operational</location>
+  <log_format>eventchannel</log_format>
+</localfile>
