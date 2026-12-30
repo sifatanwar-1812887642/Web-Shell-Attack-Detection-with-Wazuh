@@ -24,7 +24,7 @@ cd Web-Shell-Attack-Detection-with-Wazuh
 The script copies the three project rule files into `/var/ossec/etc/rules/`, creates timestamped backups of files it replaces, runs the Wazuh analysis configuration test, and restarts the manager only if validation passes.
 
 ```bash
-sudo ./implementation/scripts/install-manager-rules.sh
+sudo bash implementation/scripts/install-manager-rules.sh
 ```
 
 If validation fails, the script restores any files it replaced and exits without restarting the manager. Review the error and verify parent rule IDs/decoded fields against your installed Wazuh version before retrying.
@@ -57,7 +57,7 @@ On Ubuntu endpoint `10.0.2.7`:
 4. Install the Auditd execution rule:
 
 ```bash
-sudo ./implementation/scripts/setup-linux-auditd.sh
+sudo bash implementation/scripts/setup-linux-auditd.sh
 ```
 
 5. Restart the Wazuh agent and confirm it reconnects to the Manager.
@@ -69,7 +69,7 @@ The Auditd script adds a dedicated rule file for execve by UID 33 (`www-data`). 
 On the Manager:
 
 ```bash
-sudo ./implementation/scripts/validate-manager.sh
+sudo bash implementation/scripts/validate-manager.sh
 sudo tail -f /var/ossec/logs/alerts/alerts.json
 ```
 
