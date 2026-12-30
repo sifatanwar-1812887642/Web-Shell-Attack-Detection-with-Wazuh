@@ -1,0 +1,1 @@
+-a always,exit -F arch=b64 -S execve -F uid=33 -k webshell_command_exec
