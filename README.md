@@ -34,6 +34,8 @@ All detections are mapped to MITRE ATT&CK `T1505.003` (Web Shell) as a detection
 
 ## Documentation
 
+- [Step-by-step implementation walkthrough](docs/STEP-BY-STEP-IMPLEMENTATION.md) — setup order, commands, rule deployment, safe tests, expected alerts, and troubleshooting.
+
 - [Implementation guide and deployment scripts](implementation/README.md)
 
 - [Windows IIS + Sysmon setup](docs/WINDOWS.md)
