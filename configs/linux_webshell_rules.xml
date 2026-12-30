@@ -1,0 +1,20 @@
+<group name="linux,webshell,">
+  <rule id="100610" level="10">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">^/var/www/webshell-lab/.*\.(php|phtml|php5)$</field>
+    <description>Possible web shell: PHP file created - $(file)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+  <rule id="100611" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">^/var/www/webshell-lab/.*\.(php|phtml|php5)$</field>
+    <description>Possible web shell: PHP file modified - $(file)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+  <rule id="100612" level="15">
+    <if_sid>100611</if_sid>
+    <field name="changed_content" type="pcre2">(?i)shell_exec|passthru|base64_decode|proc_open|eval</field>
+    <description>Possible PHP web shell signature detected in $(file)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+</group>
