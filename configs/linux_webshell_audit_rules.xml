@@ -1,0 +1,9 @@
+<group name="auditd,linux,webshell,">
+  <rule id="100613" level="12">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^webshell_command_exec$</field>
+    <description>Possible web shell activity: Web server user executed $(audit.exe)</description>
+    <mitre><id>T1505.003</id></mitre>
+    <group>auditd,linux,webshell,</group>
+  </rule>
+</group>
