@@ -34,6 +34,8 @@ All detections are mapped to MITRE ATT&CK `T1505.003` (Web Shell) as a detection
 
 ## Documentation
 
+- [Implementation guide and deployment scripts](implementation/README.md)
+
 - [Windows IIS + Sysmon setup](docs/WINDOWS.md)
 - [Linux Apache/PHP + Auditd setup](docs/LINUX.md)
 - [Custom rule reference](docs/CUSTOM-RULES.md)
