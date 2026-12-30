@@ -1,0 +1,34 @@
+<group name="windows,webshell,">
+  <rule id="100600" level="10">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">(?i)^c:\\inetpub\\wwwroot\\.*\.(aspx|asp|ashx|php|jsp)$</field>
+    <description>Possible web shell: Suspicious script file created - $(file)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+  <rule id="100601" level="10">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">(?i)^c:\\inetpub\\wwwroot\\.*\.(aspx|asp|ashx|php|jsp)$</field>
+    <description>Possible web shell: Suspicious script file modified - $(file)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+  <rule id="100602" level="15">
+    <if_sid>100601</if_sid>
+    <field name="changed_content" type="pcre2">(?i)shell_exec|passthru|base64_decode|WScript\.Shell|System\.Diagnostics\.Process|proc_open</field>
+    <description>Possible web shell signature detected in $(file)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+  <rule id="100603" level="12">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)w3wp\.exe$</field>
+    <field name="win.eventdata.parentUser" type="pcre2">(?i)^IIS APPPOOL\\+DefaultAppPool$</field>
+    <description>Possible web shell activity: IIS spawned child process $(win.eventdata.image)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+  <rule id="100604" level="12">
+    <if_sid>61605</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)w3wp\.exe$</field>
+    <field name="win.eventdata.user" type="pcre2">(?i)^IIS APPPOOL\\+DefaultAppPool$</field>
+    <description>Possible web shell network activity: IIS connection to $(win.eventdata.destinationIp):$(win.eventdata.destinationPort)</description>
+    <mitre><id>T1505.003</id></mitre>
+  </rule>
+</group>
