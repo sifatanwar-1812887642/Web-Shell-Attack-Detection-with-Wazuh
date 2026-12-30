@@ -1,0 +1,5 @@
+<Sysmon schemaversion="4.82">
+    <ProcessCreate onmatch="exclude" />
+    <NetworkConnect onmatch="include">
+    </NetworkConnect>
+</Sysmon>
