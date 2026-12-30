@@ -34,6 +34,8 @@ All detections are mapped to MITRE ATT&CK `T1505.003` (Web Shell) as a detection
 
 ## Documentation
 
+- [Formal Lab Report](reports/WEB-SHELL-DETECTION-LAB-REPORT.md) — objectives, architecture, methodology, implementation, test results, limitations, and conclusion.
+
 - [Step-by-step implementation walkthrough](docs/STEP-BY-STEP-IMPLEMENTATION.md) — setup order, commands, rule deployment, safe tests, expected alerts, and troubleshooting.
 
 - [Implementation guide and deployment scripts](implementation/README.md)
